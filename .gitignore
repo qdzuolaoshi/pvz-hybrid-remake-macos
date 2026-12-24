@@ -1,9 +1,14 @@
 # game files and build output are never committed
 *.pck
 *.exe
+*.dll
+*.hta
+data_PlantsVsZombies_*/
+icon.png
 *.zip
 *.app/
 out/
 build/
 tools/deflate64/inflate64
 .DS_Store
+__pycache__/

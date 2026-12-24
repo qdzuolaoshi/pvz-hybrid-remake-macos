@@ -1,0 +1,7 @@
+# Text resources that binres.sh keeps in text form regardless of the converter's verification.
+# One res:// path per line; '#' starts a comment.
+# Loads with an error in the release template (ext_resource res://Asset/Font/SIMHEI.ttf is not in the pack). The binary
+# copy would silently drop the missing font, so keep the text file and its identical error.
+res://Scene/Sandbox/SandboxScreen.tscn
+# Editor-only plugin scene; its script extends EditorPlugin, which does not exist in the export template (parse error).
+res://addons/awesome_custom_cursor/editor/update_button.tscn

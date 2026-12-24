@@ -1,8 +1,31 @@
 /* Minimal Deflate64 (ZIP method 9) / Deflate (method 8) decoder.
  * Usage: inflate64 <zipfile> <data_offset> <compressed_size> <uncompressed_size> <out_path> <method>
  * Writes the decoded entry to out_path. The caller verifies the CRC.
- * Based on the canonical-Huffman approach of zlib's puff.c, extended for Deflate64:
- * 64 KiB window, length code 285 = base 3 + 16 extra bits, distance codes 30/31. */
+ *
+ * This is an altered version of puff.c from zlib (contrib/puff). Changes: it reads from and writes to files and also decodes
+ * Deflate64 (64 KiB window, length code 285 = base 3 + 16 extra bits, distance codes 30/31). The notice of the original:
+ *
+ * Copyright (C) 2002-2013 Mark Adler, all rights reserved
+ * version 2.3, 21 Jan 2013
+ *
+ * This software is provided 'as-is', without any express or implied
+ * warranty.  In no event will the author be held liable for any damages
+ * arising from the use of this software.
+ *
+ * Permission is granted to anyone to use this software for any purpose,
+ * including commercial applications, and to alter it and redistribute it
+ * freely, subject to the following restrictions:
+ *
+ * 1. The origin of this software must not be misrepresented; you must not
+ *    claim that you wrote the original software. If you use this software
+ *    in a product, an acknowledgment in the product documentation would be
+ *    appreciated but is not required.
+ * 2. Altered source versions must be plainly marked as such, and must not be
+ *    misrepresented as being the original software.
+ * 3. This notice may not be removed or altered from any source distribution.
+ *
+ * Mark Adler    madler@alumni.caltech.edu
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

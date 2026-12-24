@@ -1,10 +1,11 @@
 import zipfile, os, struct, subprocess, sys, zlib
 zp, out, tool = sys.argv[1], sys.argv[2], sys.argv[3]
-z = zipfile.ZipFile(zp, metadata_encoding='gbk')
+z = zipfile.ZipFile(zp)
 f = open(zp, 'rb')
 ok = bad = 0
 for i in z.infolist():
-    name = i.filename
+    # GBK names. zipfile's own metadata_encoding needs Python 3.11, macOS brings 3.9.
+    name = i.orig_filename if i.flag_bits & 0x800 else i.orig_filename.encode('cp437').decode('gbk')
     name = name.replace('\\', '/')
     assert not name.startswith('/') and '..' not in name.split('/'), name
     dest = os.path.join(out, name)

@@ -3,7 +3,7 @@
 # TowerDefenseInGamePacketShow.OnMouseEntered only plays the preview animation inside the card.
 #
 # build_hybrid_app.sh adds this file to the app's copy of the pack as res://MacPort/packet_name_tooltip.gd and
-# registers it as an autoload in Contents/MacOS/override.cfg (hybrid_mac/override.cfg).
+# registers it as an autoload in the pack's res://override.cfg (hybrid_mac/override.cfg).
 # It only reads Godot properties of the game's C# nodes (packet.config, config.name -> tr()) and draws on its own
 # CanvasLayer; it never changes game state. If a game update renames these, every lookup is null-checked and the
 # tooltip simply does not appear.

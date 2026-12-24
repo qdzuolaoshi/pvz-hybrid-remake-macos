@@ -2,7 +2,7 @@ extends Node
 ## macOS port of 植物大战僵尸杂交重制版 0.31 - restores button sounds that the game data leaves
 ## silent on every platform (the Windows build behaves the same way).
 ##
-## The game plays UI sounds from its C# button handlers through AudioManager.AudioPlay(). Two groups
+## The game plays UI sounds from its C# button handlers through AudioManager.AudioPlay(). Three groups
 ## of buttons never make a sound:
 ##  1. Plain TextureButtons whose handlers never call AudioPlay: the main-menu mode buttons
 ##     (Adventure, Mini-games, Puzzle, Survival, ...), the level-select back arrow, the level-select
@@ -12,6 +12,8 @@ extends Node
 ##  2. NinePatchButtonBase buttons. Their default press sound is "ButtonClickPress", which is not an
 ##     entry of res://Asset/Config/Audio/AudioResource.json, so AudioPlay returns without playing.
 ##     The one scene that overrides it (LevelEditorOnlineLevel.tscn) uses "ButtonPress".
+##  3. The buttons that the level view of 0.35 (LevelChooseOptimizeView) makes in code: the round arrows, "show more" and
+##     the button of the reward window. Its level cards are the items of group 1.
 ##
 ## Only the game's own sound entries are used: "ButtonPress" (identical to the original PvZ
 ## buttonclick.ogg) and "GraveButtonPress" (identical to the original gravebutton.ogg, already used by
@@ -49,9 +51,11 @@ const PLAIN := {
 
 # NinePatchButtonBase instances whose handler already plays a sound (left silent on press-down).
 const NINEPATCH_SKIP := {
-	"Almanac.cs": ["PlantButton", "ZombieButton", "PropButton", "PropUseButton"],
+	"Almanac.cs": ["PlantButton", "ZombieButton", "PropButton", "PropUseButton", "MapButton", "MechanismButton", "ObstacleButton"],
 	"*": ["ReSelectButton"],
 }
+# Buttons made in code have no owner: script file of the control they are somewhere below -> sound entry.
+const MADE_IN_CODE := {"LevelChooseOptimizeView.cs": "ButtonPress"}
 const MISSING_DOWN_SFX := "ButtonClickPress"
 const NINEPATCH_DOWN_SFX := "ButtonPress"
 
@@ -73,9 +77,19 @@ func _on_node_added(n: Node) -> void:
 		if rules.is_empty():
 			return
 		var rel := str(n.owner.get_path_to(n))
-		if rules.has(rel) and not n.has_meta("_mac_ui_sfx"):
-			n.set_meta("_mac_ui_sfx", true)
-			(n as BaseButton).pressed.connect(_play.bind(rules[rel]))
+		if rules.has(rel):
+			_add_sound(n, rules[rel])
+	elif n is BaseButton:
+		var p := n.get_parent()
+		while p != null and not MADE_IN_CODE.has(_script_file(p)):
+			p = p.get_parent()
+		if p != null:
+			_add_sound(n, MADE_IN_CODE[_script_file(p)])
+
+func _add_sound(button: BaseButton, sound: String) -> void:
+	if not button.has_meta("_mac_ui_sfx"):
+		button.set_meta("_mac_ui_sfx", true)
+		button.pressed.connect(_play.bind(sound))
 
 func _fix_ninepatch(n: Node) -> void:
 	if str(n.get("downSfx")) != MISSING_DOWN_SFX:

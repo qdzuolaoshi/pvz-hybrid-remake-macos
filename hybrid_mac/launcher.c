@@ -1,5 +1,5 @@
 /*
- * Bundle launcher for the macOS build of 植物大战僵尸杂交重制版 (Godot 4.7 .NET).
+ * Bundle launcher for the macOS build of 植物大战僵尸杂交重制版 (Godot .NET).
  *
  * This is the app's CFBundleExecutable (Contents/MacOS/<name>). It replaces itself, in the same process, with the real
  * Godot binary Contents/MacOS/<name>.bin through execv(), so LaunchServices, Finder, `open -W` and the Dock see one
@@ -8,7 +8,7 @@
  *     already set), so dyld loads the helper into the game process. The engine binary is signed ad hoc without the
  *     hardened runtime and without restricted segments, so dyld honours the variable;
  *   - passes every argument through unchanged (argv[0] becomes the real binary).
- * The pack is not passed with --main-pack: the official 4.7 release templates are built with disable_path_overrides
+ * The pack is not passed with --main-pack: the official release templates are built with disable_path_overrides
  * and abort when --main-pack is given ("this Godot binary was compiled without support for path overrides"). They
  * find Contents/Resources/<name>.pck by themselves, because the pack lookup uses the executable's base name with its
  * extension removed (<name>.bin -> <name>.pck).
